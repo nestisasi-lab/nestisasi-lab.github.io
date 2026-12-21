@@ -140,6 +140,15 @@
     padding: 32px 0 42px; color: #94a3b8; font-size: 14px; text-align: center;
   }
   .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; font-weight: 700; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin: 2px 0 14px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #cbd5e1; font-size: 13px; font-weight: 700;
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .visit-pill.ready { opacity: 1; }
+  .visit-num { color: #ffde00; font-variant-numeric: tabular-nums; }
 
   /* Language visibility */
   [data-lang="en"] { display: none; }
@@ -427,6 +436,12 @@
       <a href="privacy.html"><span data-lang="zh">隱私權政策</span><span data-lang="en">Privacy Policy</span></a>
       <a href="terms.html"><span data-lang="zh">使用者條款</span><span data-lang="en">Terms of Service</span></a>
     </div>
+    <div id="visitPill" class="visit-pill" aria-live="polite">
+      <span>👀</span>
+      <span data-lang="zh">累積來客數：</span>
+      <span data-lang="en">Total Visits:</span>
+      <span id="visitCount" class="visit-num">—</span>
+    </div>
     <p data-lang="zh">© 2027.01 nestisasi 著作權所有・All Rights Reserved</p>
     <p data-lang="en">© Jan 2027 nestisasi. All Rights Reserved.</p>
   </div>
@@ -452,6 +467,30 @@
   btn.addEventListener("click", () => {
     applyLang(document.body.classList.contains("lang-en") ? "zh" : "en");
   });
+
+  // Zero-cookie visitor counter (Abacus API; deduplicated per browser session)
+  const pill = document.getElementById("visitPill");
+  const countEl = document.getElementById("visitCount");
+  if (pill && countEl) {
+    const isLive = location.protocol === "https:" || location.protocol === "http:";
+    let alreadyCounted = false;
+    try { alreadyCounted = sessionStorage.getItem("ttt_visited") === "1"; } catch(e) {}
+    const endpoint = (isLive && !alreadyCounted)
+      ? "https://abacus.jasoncameron.dev/hit/nestisasi-lab-github-io/visits"
+      : "https://abacus.jasoncameron.dev/get/nestisasi-lab-github-io/visits";
+    fetch(endpoint, { mode: "cors", cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data.value === "number") {
+          countEl.textContent = data.value.toLocaleString();
+          pill.classList.add("ready");
+          if (isLive && !alreadyCounted) {
+            try { sessionStorage.setItem("ttt_visited", "1"); } catch(e) {}
+          }
+        }
+      })
+      .catch(() => {});
+  }
 })();
 </script>
 </body>
