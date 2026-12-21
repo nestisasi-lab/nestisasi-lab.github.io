@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>《彈彈彈》Bounce, Bounce, Bounce! — 官方網站 Official Site</title>
+<meta name="description" content="《彈彈彈》(Bounce, Bounce, Bounce!) — 彈珠物理碰撞手遊，操作簡單、最短一分鐘一局，支援手機與平板 1~4 人同機同樂！by nestisasi" />
+<link rel="icon" type="image/png" href="images/favicon.png" />
+<style>
+  :root {
+    --bg-dark: #070a14;
+    --bg-card: rgba(20, 28, 54, 0.88);
+    --gold: #ffde00;
+    --gold-deep: #f59e0b;
+    --sky: #38bdf8;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: rgba(148, 163, 184, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #1e2652 0%, #0b1022 48%, #060912 100%);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--sky); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* Navbar */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7, 10, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 203, 5, 0.25);
+  }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--gold);
+  }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 15px; font-weight: 700; }
+  .nav-links a { color: #e2e8f0; }
+  .nav-links a:hover { color: var(--gold); text-decoration: none; }
+  .lang-btn {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: var(--gold);
+    border: 2px solid var(--sky);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .lang-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+
+  /* Hero */
+  .hero { padding: 54px 0 42px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1.18fr; gap: 34px; align-items: center;
+  }
+  .kicker {
+    display: inline-block; background: rgba(244, 63, 94, 0.2); border: 1.5px solid #fb7185;
+    color: #fecdd3; font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(36px, 5vw, 56px); font-weight: 900; line-height: 1.1; color: var(--gold);
+    text-shadow: 0 5px 0 #7c2d12, 0 12px 26px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+  }
+  .hero-sub { font-size: 20px; font-weight: 800; color: var(--sky); margin-bottom: 14px; }
+  .hero-desc { font-size: 16.5px; color: #e2e8f0; margin-bottom: 20px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .pill {
+    background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,203,5,0.5);
+    color: #fef08a; font-size: 13.5px; font-weight: 800; padding: 5px 13px; border-radius: 999px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #0f172a; border: 2px solid var(--gold); color: #fff;
+    padding: 10px 18px; border-radius: 14px; font-weight: 800; font-size: 14.5px;
+  }
+  .store-badge small { display: block; font-size: 11px; color: var(--gold); font-weight: 700; }
+
+  .shot {
+    border-radius: 18px; overflow: hidden; border: 3px solid rgba(255, 203, 5, 0.72);
+    background: #070b17; box-shadow: 0 16px 36px rgba(0,0,0,0.55);
+  }
+  .shot img { width: 100%; height: auto; display: block; }
+  .shot-cap {
+    background: #0b1022; border-top: 1px solid rgba(255,203,5,0.28);
+    padding: 9px 14px; font-size: 13.5px; font-weight: 700; color: var(--gold); text-align: center;
+  }
+
+  /* Sections */
+  section { padding: 48px 0; }
+  .sec-head { text-align: center; margin-bottom: 28px; }
+  .sec-badge {
+    display: inline-block; background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+    color: #0b0c14; font-weight: 900; font-size: 13px; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .sec-title { font-size: clamp(26px, 3.2vw, 34px); font-weight: 900; color: #fff; }
+  .sec-sub { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  .card {
+    background: var(--bg-card); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 20px; box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+  }
+  .card-gold { border-color: rgba(255,203,5,0.55); }
+  .card-ico { font-size: 30px; margin-bottom: 8px; }
+  .card h3 { font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .card p { font-size: 14.5px; color: #e2e8f0; }
+
+  .rating-banner {
+    background: rgba(16, 185, 129, 0.12); border: 1.5px solid rgba(16, 185, 129, 0.55);
+    border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .rating-cube {
+    width: 66px; height: 66px; border-radius: 14px; background: var(--emerald); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+  }
+  .rating-cube .big { font-size: 24px; line-height: 1; }
+  .rating-cube .sm { font-size: 12px; }
+
+  .footer {
+    border-top: 1px solid rgba(148,163,184,0.2);
+    padding: 32px 0 42px; color: #94a3b8; font-size: 14px; text-align: center;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; font-weight: 700; }
+
+  /* Language visibility */
+  [data-lang="en"] { display: none; }
+  body.lang-en [data-lang="zh"] { display: none; }
+  body.lang-en [data-lang="en"] { display: revert; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero { padding: 30px 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img src="images/favicon.png" alt="App Icon" />
+      <span data-lang="zh">彈彈彈</span>
+      <span data-lang="en">Bounce, Bounce, Bounce!</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features"><span data-lang="zh">遊戲特色</span><span data-lang="en">Features</span></a>
+      <a href="#modes"><span data-lang="zh">對戰與同樂</span><span data-lang="en">Modes &amp; 4P Party</span></a>
+      <a href="#heroes"><span data-lang="zh">原創角色</span><span data-lang="en">Heroes</span></a>
+      <a href="#support"><span data-lang="zh">支援與合規</span><span data-lang="en">Support</span></a>
+      <a href="privacy.html"><span data-lang="zh">隱私權政策</span><span data-lang="en">Privacy</span></a>
+      <button id="langToggle" class="lang-btn" type="button">🌐 English</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top" class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">
+          <span data-lang="zh">個人獨立創作者 nestisasi 出品・普遍級 0+</span>
+          <span data-lang="en">Indie Arcade Brawler by nestisasi · Rated 0+</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-lang="zh">《彈彈彈》</span>
+          <span data-lang="en">Bounce, Bounce, Bounce!</span>
+        </h1>
+        <div class="hero-sub">
+          <span data-lang="zh">高中生熱血彈珠物理碰撞大亂鬥</span>
+          <span data-lang="en">🔥 Bounce, Smash, Win!</span>
+        </div>
+        <p class="hero-desc">
+          <span data-lang="zh">一款主打<strong>彈珠物理碰撞</strong>、<strong>極簡操作</strong>與<strong>手機／平板好友同樂</strong>的休閒競技手遊！最短 <strong>1 分鐘</strong>就開打一局，隨時隨地享受把對手撞飛出界的爽快樂趣！</span>
+          <span data-lang="en">A fast, chaotic <strong>physics marble brawler</strong> with dead-simple one-thumb controls! Jump into a match in seconds—play solo or gather up to <strong>4 friends on one phone or iPad</strong> for <strong>1-minute</strong> party showdowns!</span>
+        </p>
+        <div class="pills">
+          <span class="pill" data-lang="zh">🎯 彈珠物理碰撞</span>
+          <span class="pill" data-lang="zh">👆 操作簡單 3 秒上手</span>
+          <span class="pill" data-lang="zh">⏱️ 最短 1 分鐘一局</span>
+          <span class="pill" data-lang="zh">📱 手機平板 4 人同樂</span>
+          <span class="pill" data-lang="en">🎯 Physics Marble Brawler</span>
+          <span class="pill" data-lang="en">👆 Simple 1-Stick Controls</span>
+          <span class="pill" data-lang="en">⏱️ 1-Minute Matches</span>
+          <span class="pill" data-lang="en">📱 Up to 4P Same-Device Party</span>
+        </div>
+        <div class="cta-row">
+          <div class="store-badge">
+            <span>🍎</span>
+            <div>
+              <small data-lang="zh">預計 2027 年 1 月上架</small>
+              <small data-lang="en">Coming Jan 2027</small>
+              Apple App Store (iPhone &amp; iPad)
+            </div>
+          </div>
+          <div class="store-badge">
+            <span>🤖</span>
+            <div>
+              <small data-lang="zh">預計 2027 年 1 月上架</small>
+              <small data-lang="en">Coming Jan 2027</small>
+              Google Play (Android)
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shot">
+        <img data-zh="images/zh_home.jpg" data-en="images/en_home.jpg" src="images/zh_home.jpg" alt="Game Title Screen" />
+        <div class="shot-cap">
+          <span data-lang="zh">實機首頁畫面：三大對戰模式・雙語切換・普遍級 0+ 標示</span>
+          <span data-lang="en">In-Game Home Screen: 3 Modes · Instant Bilingual Switch · Rated 0+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 CORE PILLARS -->
+  <section id="features">
+    <div class="sec-head">
+      <div class="sec-badge"><span data-lang="zh">CORE HIGHLIGHTS</span><span data-lang="en">CORE HIGHLIGHTS</span></div>
+      <h2 class="sec-title">
+        <span data-lang="zh">五大核心樂趣・人人 3 秒上手</span>
+        <span data-lang="en">5 Reasons You'll Love Bouncing</span>
+      </h2>
+    </div>
+    <div class="grid-5">
+      <div class="card card-gold">
+        <div class="card-ico">🎯</div>
+        <h3><span data-lang="zh">彈珠物理碰撞</span><span data-lang="en">Crisp Marble Physics</span></h3>
+        <p data-lang="zh">60Hz 真實動量反彈與場地摩擦，把對手一口氣撞飛出界超紓壓！</p>
+        <p data-lang="en">60Hz elastic knockback physics—BOING, BONK, and SMASH rivals right off the ring!</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">👆</div>
+        <h3><span data-lang="zh">操作極致簡單</span><span data-lang="en">Dead-Simple Controls</span></h3>
+        <p data-lang="zh">滑動方向搖桿即全速衝刺，道具拾取自動觸發，集滿 20 撞一鍵放必殺！</p>
+        <p data-lang="en">One joystick for instant full-speed movement, auto-activating items, and a 1-tap Ultimate!</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">😄</div>
+        <h3><span data-lang="zh">滿滿歡樂與驚喜</span><span data-lang="en">Pure Arcade Fun</span></h3>
+        <p data-lang="zh">6 位個性校園角色、搞笑空降道具與奪冠全場撒花慶祝，每局笑聲不斷。</p>
+        <p data-lang="en">6 quirky high-school brawlers, hilarious air-drop power-ups, and confetti victory celebrations!</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">📱</div>
+        <h3><span data-lang="zh">手機平板好友同樂</span><span data-lang="en">Phone &amp; iPad 4P Party</span></h3>
+        <p data-lang="zh">一台手機或 iPad 即可 1～4 人同螢幕四角開戰，免連線聚會馬上嗨！</p>
+        <p data-lang="en">Gather up to 4 friends around one phone or iPad—no Wi-Fi or accounts needed!</p>
+      </div>
+      <div class="card card-gold">
+        <div class="card-ico">⏱️</div>
+        <h3><span data-lang="zh">最短 1 分鐘一局</span><span data-lang="en">1-Minute Showdowns</span></h3>
+        <p data-lang="zh">搶佔圓心只要 1 分鐘、高手混戰 2 分鐘，通勤課間零負擔隨時開彈！</p>
+        <p data-lang="en">King of the Ring takes just 60 seconds—built for quick breaks and instant rematches!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES & GAMEPLAY -->
+  <section id="modes">
+    <div class="sec-head">
+      <div class="sec-badge"><span data-lang="zh">GAME MODES</span><span data-lang="en">GAME MODES</span></div>
+      <h2 class="sec-title">
+        <span data-lang="zh">單人熱血競技 × 多人同樂派對</span>
+        <span data-lang="en">Solo Brawls &amp; 4-Player Local Party</span>
+      </h2>
+      <p class="sec-sub">
+        <span data-lang="zh">四大特色物理場地（天台、櫻花中庭、體育館、拳擊擂台）× 四種玩法模式</span>
+        <span data-lang="en">4 unique physics arenas (Rooftop, Sakura Courtyard, Gym Floor, Boxing Ring) × 4 ways to play</span>
+      </p>
+    </div>
+    <div class="grid-2" style="margin-bottom: 22px;">
+      <div class="shot">
+        <img src="images/battle_skill.jpg" alt="Battle Gameplay" />
+        <div class="shot-cap">
+          <span data-lang="zh">實戰畫面：頂部必殺特寫橫幅不擋主戰場，全角色方向箭頭＋撞飛爆裂特效</span>
+          <span data-lang="en">Live Action: Top-bar anime Ultimate cut-ins, directional arrows &amp; explosive knockbacks</span>
+        </div>
+      </div>
+      <div class="shot">
+        <img data-zh="images/zh_stages.jpg" data-en="images/en_stages.jpg" src="images/zh_stages.jpg" alt="Stage Select" />
+        <div class="shot-cap">
+          <span data-lang="zh">四大物理擂台：自選難度（4 階梯 AI）與高手模式（2 分鐘計算戰績）</span>
+          <span data-lang="en">4 Physics Arenas: Stage Select (4 AI Tiers) &amp; Pro Mode (2-Min Stats Showdown)</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="shot">
+        <img src="images/party_select.jpg" alt="Party Mode Select" />
+        <div class="shot-cap">
+          <span data-lang="zh">同樂模式選單：支援「搶佔圓心」與「無雙模式」</span>
+          <span data-lang="en">Party Mode Select: King of the Ring &amp; Musou Mode</span>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="images/party_center.jpg" alt="King of the Ring" />
+        <div class="shot-cap">
+          <span data-lang="zh">👑 搶佔圓心：最短 1 分鐘一局！時間到穩站中央即奪冠</span>
+          <span data-lang="en">👑 King of the Ring: 1-Minute Battle! Hold the Center to Win</span>
+        </div>
+      </div>
+      <div class="shot">
+        <img data-zh="images/zh_party_musou.jpg" data-en="images/en_party_musou.jpg" src="images/zh_party_musou.jpg" alt="Musou Mode" />
+        <div class="shot-cap">
+          <span data-lang="zh">⚔️ 無雙模式：3 分鐘無限復活，最多 4 人同機拼淘汰數</span>
+          <span data-lang="en">⚔️ Musou Mode: 3-Min Infinite Respawn — Most KOs Wins!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEROES -->
+  <section id="heroes">
+    <div class="sec-head">
+      <div class="sec-badge"><span data-lang="zh">ORIGINAL ROSTER</span><span data-lang="en">ORIGINAL ROSTER</span></div>
+      <h2 class="sec-title">
+        <span data-lang="zh">六位原創校園英雄・零抽卡全可免費玩</span>
+        <span data-lang="en">6 Original Brawlers — Zero Gacha!</span>
+      </h2>
+      <p class="sec-sub">
+        <span data-lang="zh">瑞安 (Rayan)、妮妮 (Nikie)、傑憲 (Jay)、曼曼 (MomMom)、浩南 (HoNan)、豪哥 (Hao)</span>
+        <span data-lang="en">Rayan, Nikie, Jay, MomMom, HoNan &amp; Hao — 4 free at start + 2 free via 1 short ad!</span>
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="shot">
+        <img data-zh="images/zh_roster.jpg" data-en="images/en_roster.jpg" src="images/zh_roster.jpg" alt="Character Roster" />
+        <div class="shot-cap">
+          <span data-lang="zh">6 位校園角色總覽（4 位免費＋2 位看 1 次廣告解鎖）</span>
+          <span data-lang="en">Full 6-Hero Roster (4 Free + 2 Unlockable via 1 Ad)</span>
+        </div>
+      </div>
+      <div class="shot">
+        <img data-zh="images/zh_hero_1.jpg" data-en="images/en_hero_1.jpg" src="images/zh_hero_1.jpg" alt="Hero Profile 1" />
+        <div class="shot-cap">
+          <span data-lang="zh">角色檔案：專屬 4 秒特技動態海報＋必殺實戰預覽</span>
+          <span data-lang="en">Hero Profile: 4s Action Poster + Live Ultimate Preview</span>
+        </div>
+      </div>
+      <div class="shot">
+        <img data-zh="images/zh_hero_2.jpg" data-en="images/en_hero_2.jpg" src="images/zh_hero_2.jpg" alt="Hero Profile 2" />
+        <div class="shot-cap">
+          <span data-lang="zh">特選強角「豪哥 (Hao)」：霹靂炫風腿橫掃全場</span>
+          <span data-lang="en">Ace Hero "Hao": Spinning Hurricane Kick Tornado!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT & COMPLIANCE -->
+  <section id="support">
+    <div class="sec-head">
+      <div class="sec-badge"><span data-lang="zh">SUPPORT &amp; FAIR PLAY</span><span data-lang="en">SUPPORT &amp; FAIR PLAY</span></div>
+      <h2 class="sec-title">
+        <span data-lang="zh">技術支援、分級與單機零個資承諾</span>
+        <span data-lang="en">Player Support, Rating &amp; Privacy</span>
+      </h2>
+    </div>
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card card-gold">
+        <h3><span data-lang="zh">🛡️ 純單機零伺服器・零抽卡</span><span data-lang="en">🛡️ 100% Offline &amp; Zero Gacha</span></h3>
+        <p data-lang="zh">本遊戲免註冊、免綁定帳號，開發者不架設雲端伺服器亦不蒐集個人個資。所有角色皆可免費遊玩或觀看激勵廣告解鎖，僅提供兩項透明一次性內購（體力上限擴充 NT$ 30、永久免廣告尊榮組 NT$ 60），刪除重裝可透過遊戲內「Configuration → 恢復購買」免費還原。</p>
+        <p data-lang="en">No login or account required, no developer server, and zero personal data collection. No loot boxes or gacha—only optional rewarded ads and two transparent one-time perks (Stamina Cap +30 &amp; VIP Ad-Free), restorable anytime via Configuration → Restore Purchases.</p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="zh">📬 開發者資訊與客服支援</span><span data-lang="en">📬 Developer &amp; Support</span></h3>
+        <p data-lang="zh">
+          <strong>個人創作者：</strong>nestisasi<br/>
+          <strong>開發引擎：</strong>Godot Engine 4.7.2（iPhone / iPad / Android 跨平台）<br/>
+          <strong>相關法規文件：</strong><a href="privacy.html">隱私權政策</a> ｜ <a href="terms.html">使用者條款</a><br/>
+          如於遊戲體驗或購買還原上有任何疑問，歡迎透過商店頁面所載之開發者客服信箱與我們聯繫。
+        </p>
+        <p data-lang="en">
+          <strong>Independent Creator:</strong> nestisasi<br/>
+          <strong>Engine:</strong> Godot Engine 4.7.2 (iPhone / iPad / Android)<br/>
+          <strong>Legal Docs:</strong> <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a><br/>
+          For questions or purchase restore assistance, please contact the developer via the support email listed on the App Store / Google Play page.
+        </p>
+      </div>
+    </div>
+
+    <div class="rating-banner">
+      <div class="rating-cube">
+        <div class="big">0+</div>
+        <div class="sm" data-lang="zh">普遍級</div>
+        <div class="sm" data-lang="en">Rated 0+</div>
+      </div>
+      <div style="font-size: 14px; color: #e2e8f0; flex: 1;">
+        <div data-lang="zh">
+          本遊戲依遊戲軟體分級管理辦法分類為普遍級（0+）。<br/>
+          請注意使用時間，避免沉迷於遊戲。<br/>
+          本遊戲為免費使用，遊戲內另提供購買虛擬遊戲幣、物品等付費服務。
+        </div>
+        <div data-lang="en">
+          Rated 0+ (Everyone). Suitable for all ages and family-friendly local play.<br/>
+          Please play responsibly and take regular breaks. Free to play with optional in-app purchases.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html"><span data-lang="zh">官方首頁</span><span data-lang="en">Home</span></a>
+      <a href="privacy.html"><span data-lang="zh">隱私權政策</span><span data-lang="en">Privacy Policy</span></a>
+      <a href="terms.html"><span data-lang="zh">使用者條款</span><span data-lang="en">Terms of Service</span></a>
+    </div>
+    <p data-lang="zh">© 2027.01 nestisasi 著作權所有・All Rights Reserved</p>
+    <p data-lang="en">© Jan 2027 nestisasi. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const btn = document.getElementById("langToggle");
+  function applyLang(lang) {
+    const isEn = (lang === "en");
+    document.body.classList.toggle("lang-en", isEn);
+    document.documentElement.lang = isEn ? "en" : "zh-Hant";
+    btn.textContent = isEn ? "🌐 中文" : "🌐 English";
+    document.querySelectorAll("img[data-zh][data-en]").forEach(img => {
+      img.src = isEn ? img.getAttribute("data-en") : img.getAttribute("data-zh");
+    });
+    try { localStorage.setItem("ttt_site_lang", lang); } catch(e) {}
+  }
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  const saved = (() => { try { return localStorage.getItem("ttt_site_lang"); } catch(e) { return null; } })();
+  const sysEn = !(navigator.language || "zh").toLowerCase().startsWith("zh");
+  applyLang(urlLang || saved || (sysEn ? "en" : "zh"));
+  btn.addEventListener("click", () => {
+    applyLang(document.body.classList.contains("lang-en") ? "zh" : "en");
+  });
+})();
+</script>
+</body>
+</html>

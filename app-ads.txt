@@ -1,0 +1,3 @@
+# Google AdMob app-ads.txt
+# 開通 Google AdMob 帳號後，請將 AdMob 後台提供的一行驗證字串貼於下方並重新上傳：
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
