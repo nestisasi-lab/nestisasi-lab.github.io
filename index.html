@@ -167,9 +167,10 @@
   .visit-num { color: #ffde00; font-variant-numeric: tabular-nums; }
 
   /* Language visibility */
-  [data-lang="en"] { display: none; }
-  body.lang-en [data-lang="zh"] { display: none; }
-  body.lang-en [data-lang="en"] { display: revert; }
+  [data-lang="en"] { display: none !important; }
+  body.lang-en [data-lang="zh"] { display: none !important; }
+  body.lang-en [data-lang="en"] { display: revert !important; }
+  body.lang-en .store-badge small[data-lang="en"] { display: block !important; }
 
   @media (max-width: 860px) {
     .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
